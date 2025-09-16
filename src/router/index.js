@@ -10,11 +10,13 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      props: true
     },
     {
       path: '/add-post',
       name: 'add-post',
       component: AddPost,
+      props: true
     },
   ],
 })

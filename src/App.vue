@@ -1,5 +1,17 @@
 <script setup>
+import { ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+
+const posts = ref([])
+
+function addPost(newPost) {
+  posts.value.unshift({
+    ...newPost,
+    id: Date.now(),
+    name: 'Admin',
+    date: new Date().toISOString().slice(0, 10)
+  })
+}
 </script>
 
 <template>
@@ -15,7 +27,7 @@ import { RouterLink, RouterView } from 'vue-router'
     </nav>
   </header>
 
-  <RouterView />
+  <RouterView :posts="posts" :add-post="addPost" />
 </template>
 
 <style lang="scss" scoped>
