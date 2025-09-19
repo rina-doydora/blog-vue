@@ -9,8 +9,18 @@ function addPost(newPost) {
     ...newPost,
     id: Date.now(),
     name: 'Admin',
-    date: new Date().toISOString().slice(0, 10)
+    date: new Date().toISOString().slice(0, 10),
+    saved: false
   })
+}
+
+function deletePost(id) {
+  posts.value = posts.value.filter(post => post.id !== id)
+}
+
+function toggleSavePost(id) {
+  const post = posts.value.find(post => post.id === id)
+  if (post) post.saved = !post.saved
 }
 </script>
 
@@ -27,7 +37,12 @@ function addPost(newPost) {
     </nav>
   </header>
 
-  <RouterView :posts="posts" :add-post="addPost" />
+  <RouterView
+    :posts="posts"
+    :add-post="addPost"
+    :delete-post="deletePost"
+    :toggle-save-post="toggleSavePost"
+  />
 </template>
 
 <style lang="scss" scoped>

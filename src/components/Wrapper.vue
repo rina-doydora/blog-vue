@@ -1,10 +1,8 @@
 <script setup>
-defineProps({
-    post: {
-        type: Object,
-        required: true
-    }
+const props = defineProps({
+  post: Object
 })
+const emit = defineEmits(['delete', 'save'])
 </script>
 
 <template>
@@ -12,60 +10,48 @@ defineProps({
     <div class="header">
       <span>Written by {{ post.name }} on {{ post.date }}</span>
       <div>
-        <button class="del material-icons">delete</button>
-        <button class="save material-icons">bookmark_border</button>
+        <button class="del" @click="$emit('delete')">Delete</button>
+        <button class="save" @click="$emit('save')">
+          {{ post.saved ? 'Saved' : 'Save' }}
+        </button>
       </div>
     </div>
     <h1>{{ post.title }}</h1>
     <p>{{ post.body }}</p>
-    <slot /> <!-- This will render your form -->
+    <slot />
   </div>
 </template>
 
+<style scoped lang="scss">
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
 
-<style lang="scss" scoped>
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-
-    span {
-      color: #888;
-      font-size: 0.95rem;
-    }
-
-    button {
-      background: #f5f5f5;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 16px;
-      margin-left: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.2s;
-
-      &.del {
-        color: #d32f2f;
-      }
-      &.save {
-        color: #388e3c;
-      }
-      &:hover {
-        background: #e0e0e0;
-      }
-    }
+  span {
+    color: #888;
+    font-size: 0.95rem;
   }
 
-  h1 {
-    font-size: 2.2rem;
-    margin-bottom: 16px;
-    color: #222;
+  button {
+    background: #fbeaea;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-left: 8px;
+    font-weight: 600;
+    color: #800000;
+    cursor: pointer;
+    transition: background 0.2s;
   }
-
-  p {
-    font-size: 1.15rem;
-    color: #444;
-    line-height: 1.7;
+  .del:hover {
+    background: #a94442;
+    color: #fff;
   }
+  .save:hover {
+    background: #800000;
+    color: #fff;
+  }
+}
 </style>

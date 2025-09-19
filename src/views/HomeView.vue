@@ -1,7 +1,9 @@
 <script setup>
 import Wrapper from '@/components/Wrapper.vue'
 const props = defineProps({
-  posts: Array
+  posts: Array,
+  deletePost: Function,
+  toggleSavePost: Function
 })
 </script>
 
@@ -10,7 +12,11 @@ const props = defineProps({
     <div class="container">
       <div class="posts">
         <div v-for="post in posts" :key="post.id" class="post-card">
-          <Wrapper :post="post" />
+          <Wrapper
+            :post="post"
+            @delete="() => props.deletePost(post.id)"
+            @save="() => props.toggleSavePost(post.id)"
+          />
         </div>
       </div>
     </div>
